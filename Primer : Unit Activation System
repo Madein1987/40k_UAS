@@ -1,0 +1,230 @@
+cd 40k_UAS
+
+mkdir -p docs
+cat > docs/aua_matched_play_v1.md <<'EOF'
+# Warhammer 40,000 10th Edition Homebrew
+## Alternating Unit Activations (AUA) — Matched Play v1.0 (Beta)
+
+This packet replaces the normal IGOUGO player-turn sequence with alternating unit activations while preserving the core structure and feel of 40k 10th edition as much as possible.
+
+The intent is to reduce downtime and alpha-strike feel while keeping missions, datasheets, and terrain largely usable.
+
+---
+
+## 1. Core Principle
+
+A battle round remains the primary timing and scoring unit.
+
+Instead of Player A taking a full turn and then Player B taking a full turn, players alternate activating one eligible unit at a time until all eligible units have activated (or passed) for that battle round.
+
+When a unit is activated, it resolves its sequence in this order, following normal rules unless replaced by this packet:
+
+**Move -> Shoot -> Charge -> Fight**
+
+A unit can only be activated once per battle round.
+
+---
+
+## 2. Battle Round Structure (AUA Matched Play)
+
+Each battle round is resolved in the following order:
+
+### 2.1 Shared Command Step
+Both players resolve command-step effects in this shared step.
+
+This includes (as applicable):
+- CP gain
+- Battle-shock checks
+- Command abilities / command-phase buffs
+- Start-of-round effects
+
+If an effect would normally last until a player's next Command phase, it lasts until the next **Shared Command Step**.
+
+### 2.2 Determine First Activation
+For Round 1, roll off; winner chooses first or second activation.
+
+For later rounds, the player who had **second activation** in the previous round chooses first or second activation this round.
+
+### 2.3 Activation Step
+Players alternate activations until both players have no eligible unactivated units remaining and no Pass tokens remaining (see Section 3).
+
+### 2.4 End of Battle Round
+Resolve end-of-round effects and score primary objectives (see Section 7), then proceed to the next battle round.
+
+---
+
+## 3. Activation Parity (Matched Play Anti-MSU Patch)
+
+At the start of the Activation Step, count each player’s **eligible units** (units able to activate this round).
+
+If one player has fewer eligible units, that player gains a number of **Pass tokens** equal to the difference.
+
+A Pass token may be spent when it would be that player’s activation. Instead of activating a unit, that player passes and discards one Pass token.
+
+This prevents high-unit-count armies from automatically gaining a major tempo advantage by "waiting out" the opponent.
+
+**Important:** Pass tokens are recalculated each battle round and do not carry over.
+
+---
+
+## 4. Unit Activation Rules
+
+When a unit is selected to activate, it may resolve the following, in order and as legally allowed:
+
+1. Movement (Remain Stationary / Normal Move / Advance / Fall Back, as permitted)
+2. Shooting (if eligible)
+3. Charge (if eligible)
+4. Fight (if eligible)
+
+Normal engagement, targeting, and weapon restrictions apply unless specifically modified by this packet.
+
+A unit is marked as **Activated** after completing its activation.
+
+---
+
+## 5. Melee Rules (Matched Play Conversion)
+
+This section preserves the expected 40k melee feel (chargers strike first, defenders can quickly strike back).
+
+### 5.1 Charge Priority
+If the activating unit made a successful charge this activation and is eligible to fight, it fights first.
+
+### 5.2 Reactive Fight (Core AUA Melee Patch)
+After a unit fights during its activation, the opposing player may immediately select **one enemy unit in Engagement Range** of that unit that has not fought this battle round and resolve a **Reactive Fight**.
+
+A Reactive Fight is a normal fight sequence (pile in, attacks, consolidate), but:
+- It does **not** count as that unit’s activation.
+- It **does** count as that unit having fought this battle round.
+
+### 5.3 Ongoing Combats (No Charge This Activation)
+If the activating unit did not charge this activation and becomes eligible to fight while already in an ongoing combat, the **non-activating player** selects the first eligible unit to fight in that combat exchange (unless a special rule changes priority).
+
+This preserves the back-and-forth feel of 10th-edition melee and avoids giving the activating player automatic melee priority in every scrum.
+
+### 5.4 Fights First / Fights Last
+Rules that grant fight priority (e.g., “Fights First”) still apply. If both sides have equal priority, resolve selection using the alternating/reactive logic above.
+
+### 5.5 Double Fighting by Default
+A unit that has fought this battle round but has not been activated (via Reactive Fight) can fight again unless a rule explicitly prevent it to fight again.
+
+---
+
+## 6. Timing Translation Rules (Strict Matched Play Mode)
+
+Because 10th edition is written around player turns/phases, use the following timing conversions.
+
+If a rule says it is used “in your [phase],” it is used during **your unit’s activation** when that unit performs that action.
+
+If a rule says it is used “in your opponent’s [phase],” it is used during the relevant **enemy unit activation** when that enemy unit performs that action.
+
+If a rule says an effect lasts “until end of turn,” convert it as follows:
+
+- If it is used during your unit’s activation and affects that unit’s action, it lasts **until the end of that unit’s activation**.
+- If it is used reactively during an enemy unit activation, it lasts **until the end of that enemy unit’s activation**.
+
+If a rule lasts “until your next Command phase,” it lasts until the next **Shared Command Step**.
+
+This stricter conversion avoids accidental power spikes from effects lasting a full battle round.
+
+---
+
+## 7. Mission Scoring (Matched Play Recommendation)
+
+To reduce first-activation and timing distortions, score **Primary Objectives at the end of the battle round** (typically rounds 2–5, per mission expectations unless you agree otherwise).
+
+Both players score from the same final board state at the end of the round.
+
+This replaces turn-based primary scoring windows and better fits the alternating engine.
+
+Secondary mission timing should be interpreted using the timing translation rules in Section 6.
+
+---
+
+## 8. Stratagem Use (Clarity / Anti-Stacking Rule)
+
+Stratagems are used in the same kinds of windows as normal, translated into activation timing.
+
+To reduce reaction spam and rules bloat:
+
+During any single enemy unit activation, each player may resolve **no more than one Stratagem**, unless a mission packet or agreed house rule explicitly allows more.
+
+This preserves reactive play while preventing excessive stacking and slowing.
+
+---
+
+## 9. Out-of-Sequence / Out-of-Phase Actions
+
+If a rule allows a unit to act “as if it were your [phase]” outside its activation, resolve only the action explicitly granted.
+
+It does not automatically unlock other abilities that would normally trigger in that phase unless the rule explicitly says so.
+
+This prevents chain-trigger abuse and keeps interactions readable.
+
+---
+
+## 10. Reserves and Reinforcements
+
+Reinforcements arrive during the unit’s own activation, in its movement portion, and count as that unit’s movement for the activation.
+
+If a rule allows a unit to be set up in a way that interacts with movement timing, resolve it during that unit’s movement step unless both players agree to a faction-specific exception before the game.
+
+---
+
+## 11. Transports (Matched Play Simplification)
+
+To avoid timing exploits, treat transport embark/disembark timing as a **linked activation package for movement timing**:
+
+- If a unit disembarks during a transport-related movement event, resolve transport/passenger movement legality together.
+- A disembarking unit still activates only once this battle round and follows normal restrictions.
+
+For simplicity in matched play, players should agree before the game whether passengers may:
+- fully activate later in the round, or
+- be treated as part of the transport’s activation when disembarking.
+
+Recommended default for smoother play: **resolve disembark + passenger action in the same activation package** when disembarkation is the purpose of the move.
+
+---
+
+## 12. Definitions (AUA Packet)
+
+**Eligible Unit:** A unit that is on the battlefield (or can legally arrive this round) and has not yet activated this battle round.
+
+**Activated Unit:** A unit that has completed its activation this battle round.
+
+**Reactive Fight:** A fight resolved outside the unit’s activation due to Section 5.2. Counts as fought, not activated.
+
+**Pass Token:** A temporary round-only token granted by activation parity (Section 3), spent instead of activating a unit.
+
+---
+
+## 13. FAQ (Short)
+
+### Q: Does a Reactive Fight use up my unit’s activation?
+No. It only counts as that unit having fought this round.
+
+### Q: Can a unit Reactive Fight and later fight again in its own activation?
+Yes, unless a rule explicitly prevent it to fight again.
+
+### Q: How do “until end of turn” buffs work?
+Use Section 6 strict conversion. They usually end with the current activation, not the battle round.
+
+### Q: Why score primary at end of round?
+Because the turn structure has been replaced. End-of-round scoring reduces timing distortions and first-activation advantage.
+
+### Q: What is the main balance patch here?
+Pass tokens (Section 3). They prevent high-unit-count armies from dominating tempo purely by activation count.
+
+---
+
+## 14. Designer Notes (Optional for Group Use)
+
+This packet intentionally prioritizes:
+- interactivity
+- reduced downtime
+- reduced alpha-strike feel
+- preserved melee back-and-forth
+- clearer matched-play timing
+
+It does not aim to perfectly preserve every faction’s power level under 10th-edition assumptions. Players should expect some faction-specific timing interactions to need local clarification.
+
+EOF
